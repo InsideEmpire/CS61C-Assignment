@@ -18,17 +18,34 @@ argmax:
 
     # Prologue
 
-
 loop_start:
+    li t0,1
+    blt a1,t0,error
+    li t0,0 #index_max
+    li t1,0 #counter
+    li t2,0
+    lw t3,0(t0)
 
 
 loop_continue:
-
+    li t2,4
+    mul t2,t1,t2
+    add t2,a0,t2
+    lw t2,0(t2)
+    bge t3,t2,jp
+    mv t3,t2
+    mv t0,t1
+    jp:
+    addi t1,t1,1
+    beq t1,a1,loop_end
+    j loop_continue
 
 loop_end:
     
-
     # Epilogue
-
-
+    mv a0,t0
     ret
+
+error:
+    li a1,77
+    jal exit2
