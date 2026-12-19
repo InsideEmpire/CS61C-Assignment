@@ -24,7 +24,7 @@ loop_start:
     li t0,0 #index_max
     li t1,0 #counter
     li t2,0
-    lw t3,0(t0)
+    lw t3,0(a0)
 
 
 loop_continue:
